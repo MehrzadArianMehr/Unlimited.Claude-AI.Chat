@@ -13,9 +13,16 @@
 
 <br>
 
-A Claude-like AI chat web app with an Apple-style interface: start new chats, browse history, attach images for AI vision analysis, generate images and videos with built-in skills, and sign in with Puter for free unlimited AI.
+A self-hosted AI chat app with a clean, Apple-style interface. Chat with many AI models, show them pictures, and create images and videos, all from one window on your own computer. Sign in with Puter and the AI is free to use.
 
-Built with **Next.js 16 + TypeScript + Tailwind CSS 4 + shadcn/ui + Prisma (SQLite) + Zustand + Framer Motion + z-ai-web-dev-sdk**.
+## What it does
+
+- **Chats.** Conversations with formatted answers, titles written for you, and any message can be edited or answered again.
+- **Sees.** Attach a picture and the AI describes it. Files up to 50 MB can be uploaded, and large ones are compressed.
+- **Creates.** Type `/image` or `/video` and a prompt, and the result appears in the chat.
+- **Remembers.** Chats are grouped by date, and you can search, pin, rename, delete and export them as Markdown.
+- **Many models.** A picker groups the available models by company.
+- **Feels native.** Dark and light mode, translucent panels, spring animations and support for reduced motion, reduced transparency and high contrast. `⌘K` starts a chat and `⌘/` jumps to search.
 
 ## Screenshots
 
@@ -28,19 +35,22 @@ Built with **Next.js 16 + TypeScript + Tailwind CSS 4 + shadcn/ui + Prisma (SQLi
 
 ## Quick start
 
-Under **Assets** in the [latest release](https://github.com/MehrzadArianMehr/Unlimited.Claude-AI.Chat/releases/latest), download the ZIP whose name starts with `Unlimited-Claude`. It contains the app and all three launchers. They're missing from **Code → Download ZIP** on `main`.
+Under **Assets** in the [latest release](https://github.com/MehrzadArianMehr/Unlimited.Claude-AI.Chat/releases/latest), download the ZIP whose name starts with `Unlimited-Claude`. It holds the app and the three launchers. **Code › Download ZIP** doesn't include them.
 
-Extract the ZIP, open the folder containing `app/` and the launchers, and install [Bun](https://bun.sh). If you're upgrading, back up your existing app folder first. Both setup methods run `db:push`, which can discard data when the database schema changes.
+Unzip it and install [Bun](https://bun.sh).
 
-**Option A — Launcher (easiest)**
+> [!IMPORTANT]
+> Upgrading? Back up your app folder first. Both methods run `db:push`, which can delete saved chats when the database layout changes.
+
+**Option A: launcher (easiest)**
 
 1. Run the launcher for your OS:
    - Windows: `start-windows.bat`
-   - macOS: `start-mac.command` *(first run: right-click → Open, to bypass Gatekeeper)*
+   - macOS: `start-mac.command` *(the first time, right-click it and choose Open)*
    - Linux: `./start-linux.sh` *(if it won't double-click, run `chmod +x start-linux.sh && ./start-linux.sh`)*
 2. It installs dependencies, sets up the database, starts the server, and opens `http://localhost:3000`.
 
-**Option B — Manual**
+**Option B: by hand**
 
 Open a terminal in the folder containing the launchers and run:
 
@@ -51,40 +61,30 @@ bun run db:push    # create the SQLite database
 bun run dev        # start the dev server on http://localhost:3000
 ```
 
-## Features
-
-- 💬 Multi-turn AI chat with markdown rendering and auto-generated titles
-- 🖼️ Image attachments — the AI describes uploaded images
-- ✨ Skills — generate images and videos inline, toggle in the Skills panel
-- 🗂️ Chat history grouped by date, with search, pin, rename, delete, and Markdown export
-- ✏️ Edit & regenerate — edit any message or regenerate the last reply
-- 🔐 Sign in with [Puter](https://puter.com) for free unlimited AI
-- 🌗 Dark/light mode, responsive, Apple-style translucent UI with spring animations
-- ⌨️ Shortcuts — `⌘K` new chat, `⌘/` focus search
-- ♿ Reduced-motion, reduced-transparency, and high-contrast support
-
 ## Skills
 
 | Skill | Command | What it does |
 |---|---|---|
-| 🍌 Nano Banana Prompting | `/image <prompt>` | AI image generation |
-| 🎬 Seedance 2.5 Prompts | `/video <prompt>` | AI video generation |
-| 🔌 Seedance 2.5 OpenAPI | `/video <prompt>` | Programmatic video API |
+| Nano Banana Prompting | `/image <prompt>` | Creates an image |
+| Seedance 2.5 Prompts | `/video <prompt>` | Creates a video |
+| Seedance 2.5 OpenAPI | `/video <prompt>` | Creates a video through the API |
 
-All enabled by default — toggle from the ✨ Skills panel.
+All three are on by default. Turn them on or off in the **Skills** panel.
 
 ## Tech stack
 
 | Layer | Choice |
 |---|---|
-| Framework | Next.js 16 (App Router) + TypeScript 5 |
-| Styling | Tailwind CSS 4 + shadcn/ui (New York) + Framer Motion |
-| Database | Prisma ORM + SQLite |
-| State | Zustand (client) + TanStack Query (server) |
-| AI | z-ai-web-dev-sdk — chat, vision, image + video generation |
-| Auth | Puter.js for free unlimited AI |
+| Framework | Next.js 16 with the App Router, TypeScript 5 |
+| Interface | Tailwind CSS 4, shadcn/ui, Framer Motion |
+| Database | Prisma with SQLite |
+| State | Zustand and TanStack Query |
+| AI | z-ai-web-dev-sdk for chat, vision, images and video |
+| Sign-in | Puter.js |
 
 ## Project structure
+
+The release ZIP holds the launchers and the Next.js app in `app/`.
 
 <details>
 <summary>Show every file</summary>
@@ -197,11 +197,11 @@ unlimited-claude/
 
 </details>
 
-## Notes
+## Good to know
 
-- Single local SQLite database (`db/custom.db`) stores all chats and messages.
-- Image/video generation runs through the `z-ai` CLI (the SDK's image method hangs in the Next.js runtime, the CLI is reliable). Images take ~10–40s, videos longer (async + polling).
-- Puter sign-in opens a popup to puter.com; your Puter username syncs to your local profile.
+- Your chats are saved on your computer, in one SQLite database at `db/custom.db`.
+- Images and videos are made through the `z-ai` command line tool, which is more reliable than the SDK inside Next.js. An image takes about 10 to 40 seconds. A video takes longer.
+- Signing in with Puter opens a window at puter.com. Your Puter name then appears in your profile.
 
 ## License
 
