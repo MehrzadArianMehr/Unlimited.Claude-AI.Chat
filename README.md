@@ -17,18 +17,24 @@ Built with **Next.js 16 + TypeScript + Tailwind CSS 4 + shadcn/ui + Prisma (SQLi
 
 ## Quick start
 
+Under **Assets** in the [latest release](https://github.com/MehrzadArianMehr/Unlimited.Claude-AI.Chat/releases/latest), download the ZIP whose name starts with `Unlimited-Claude`. It contains the app and all three launchers. They're missing from **Code → Download ZIP** on `main`.
+
+Extract the ZIP, open the folder containing `app/` and the launchers, and install [Bun](https://bun.sh). If you're upgrading, back up your existing app folder first. Both setup methods run `db:push`, which can discard data when the database schema changes.
+
 **Option A — Launcher (easiest)**
 
-1. Install [Bun](https://bun.sh) (~10 seconds).
-2. Run the launcher for your OS:
+1. Run the launcher for your OS:
    - Windows: `start-windows.bat`
    - macOS: `start-mac.command` *(first run: right-click → Open, to bypass Gatekeeper)*
    - Linux: `./start-linux.sh` *(if it won't double-click, run `chmod +x start-linux.sh && ./start-linux.sh`)*
-3. It installs dependencies, sets up the database, starts the server, and opens `http://localhost:3000`.
+2. It installs dependencies, sets up the database, starts the server, and opens `http://localhost:3000`.
 
 **Option B — Manual**
 
+Open a terminal in the folder containing the launchers and run:
+
 ```bash
+cd app
 bun install        # install dependencies
 bun run db:push    # create the SQLite database
 bun run dev        # start the dev server on http://localhost:3000
