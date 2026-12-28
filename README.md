@@ -1,6 +1,17 @@
-Mehrzad ArianMehr©
+<a href="https://github.com/MehrzadArianMehr/Unlimited.Claude-AI.Chat/releases/latest"><img src="docs/readme/hero.png" width="100%" alt="Unlimited Claude. Chat. See. Create."></a>
 
-# Unlimited Claude — AI Chat
+<p align="center">
+  <a href="https://github.com/MehrzadArianMehr/Unlimited.Claude-AI.Chat/releases/latest">Download ›</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="#quick-start">How to start ›</a>
+  <br>
+  <sub>Windows · macOS · Linux · Runs on your own computer</sub>
+</p>
+
+<p align="center">
+  <img src="docs/readme/stat-1.png" width="49%" alt="">
+  <img src="docs/readme/stat-2.png" width="49%" alt="">
+</p>
+
+<br>
 
 A Claude-like AI chat web app with an Apple-style interface: start new chats, browse history, attach images for AI vision analysis, generate images and videos with built-in skills, and sign in with Puter for free unlimited AI.
 
@@ -74,6 +85,9 @@ All enabled by default — toggle from the ✨ Skills panel.
 | Auth | Puter.js for free unlimited AI |
 
 ## Project structure
+
+<details>
+<summary>Show every file</summary>
 
 ```
 unlimited-claude/
@@ -181,10 +195,14 @@ unlimited-claude/
             └── utils.ts          # cn() class merger (clsx + tailwind-merge)
 ```
 
+</details>
+
 ## Notes
 
 - Single local SQLite database (`db/custom.db`) stores all chats and messages.
 - Image/video generation runs through the `z-ai` CLI (the SDK's image method hangs in the Next.js runtime, the CLI is reliable). Images take ~10–40s, videos longer (async + polling).
 - Puter sign-in opens a popup to puter.com; your Puter username syncs to your local profile.
 
-Enjoy! 🚀
+## License
+
+© 2026 Mehrzad ArianMehr. Released under the [MIT License](LICENSE).
